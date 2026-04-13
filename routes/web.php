@@ -3,11 +3,17 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TicketController;
 
-// Dit zorgt ervoor dat als je de website opent, je direct naar het formulier gaat
+// Standaard route
 Route::get('/', function () {
-    return redirect()->route('ticket.create');
+    return redirect('/upload');
 });
 
-// De routes voor het formulier en de upload
-Route::get('/upload', [TicketController::class, 'create'])->name('ticket.create');
-Route::post('/upload', [TicketController::class, 'store'])->name('ticket.store');
+// Klant routes
+Route::get('/upload', [TicketController::class, 'create']);
+Route::post('/upload', [TicketController::class, 'store']);
+
+// Admin routes
+Route::get('/admin/tickets', [TicketController::class, 'index']);
+Route::get('/admin/tickets/{ticket}/edit', [TicketController::class, 'edit']);
+Route::put('/admin/tickets/{ticket}', [TicketController::class, 'update']);
+Route::get('/admin/tickets/{ticket}/file', [TicketController::class, 'showFile']); 
