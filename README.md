@@ -10,7 +10,7 @@ Deze applicatie is gebouwd met Laravel 11. Het stelt gebruikers in staat om via 
 ## Installatie Instructies
 Volg deze stappen om het project lokaal te draaien:
 
-1. Clone de repository: `git clone [JOUW_GITHUB_LINK]`
+1. Clone de repository: `git clone https://github.com/FurkanITSOLTUIONS/kiemkracht-opdracht-furkan `
 2. Installeer dependencies: `composer install`
 3. Kopieer het environment bestand: `cp .env.example .env`
 4. Genereer een app key: `php artisan key:generate`
